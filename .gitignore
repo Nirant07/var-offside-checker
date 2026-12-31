@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# YOLO model weights
+*.pt
+
+# Media / test clips & temp outputs
+*.mp4
+*.avi
+*.mov
+sample_frame.jpg
+offside_result.png
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
