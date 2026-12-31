@@ -74,12 +74,28 @@ offside_result.png (annotated frame with offside line, color boxes & verdict)
 Because broadcast cameras view the pitch at an angle, a vertical pixel line (`x = const`) does not match the ground markings.
 
 1. From the two user-clicked points $p_1(x_1, y_1)$ and $p_2(x_2, y_2)$ along a pitch line (ordered so $y_2 \ge y_1$), the script computes the line's inverse slope:
-   $$m = \frac{x_2 - x_1}{y_2 - y_1}$$
+
+```math
+m = \frac{x_2 - x_1}{y_2 - y_1}
+```
+
 2. When you shift the offside line horizontally by `shift_x` pixels, the line's $x$-coordinate at any player's foot level $y$ is:
 
-   $$x_{\text{line}}(y) = (x_1 + \text{shift\_x}) + (y - y_1) \cdot m$$
+```math
+x_{\text{line}}(y) = (x_1 + s_x) + (y - y_1) \cdot m
+```
+
+*(where $s_x$ is `shift_x`)*
+
 3. Each attacker's reference point uses the **leading edge** of their bounding box (`x2` when attacking `L->R`, `x1` when attacking `R->L`) at foot level `y2`. The signed margin is:
-   $$\text{margin} = \begin{cases} x_{\text{ref}} - x_{\text{line}}(y_{\text{ref}}) & \text{if attacking L}\rightarrow\text{R} \\ x_{\text{line}}(y_{\text{ref}}) - x_{\text{ref}} & \text{if attacking R}\rightarrow\text{L} \end{cases}$$
+
+```math
+\text{margin} = \begin{cases}
+x_{\text{ref}} - x_{\text{line}}(y_{\text{ref}}) & \text{if attacking L} \rightarrow \text{R} \\
+x_{\text{line}}(y_{\text{ref}}) - x_{\text{ref}} & \text{if attacking R} \rightarrow \text{L}
+\end{cases}
+```
+
 4. A positive margin (`margin > 0`) flags **`OFFSIDE`**; zero or negative flags **`ONSIDE`**.
 
 ---
