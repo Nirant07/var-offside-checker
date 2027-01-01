@@ -1,5 +1,6 @@
 # VAR Offside Checker
 
+
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
 ![OpenCV](https://img.shields.io/badge/OpenCV-GUI%20Enabled-5C3EE8?logo=opencv&logoColor=white)
 ![YOLOv8](https://img.shields.io/badge/Ultralytics-YOLOv8-00FFFF)
